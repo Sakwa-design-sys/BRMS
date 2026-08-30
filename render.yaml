@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: green-star-bar-management
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: green-star-bar-db
+          property: connectionString
+
+databases:
+  - name: green-star-bar-db
+    databaseName: greenstarbar
+    user: greenstar
